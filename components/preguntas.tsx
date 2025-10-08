@@ -5,6 +5,7 @@ import { Star } from 'lucide-react';
 import { BASE_URL } from '@/lib/const';
 import toast from 'react-hot-toast';
 import { useActionStore } from '@/store/store.ui';
+import Loading from './loading';
 
 interface Question {
   id: QuestionId;
@@ -84,6 +85,7 @@ const StarRating: React.FC<StarRatingProps> = ({ value, onChange, questionId }) 
 };
 
 const RatingForm: React.FC = () => {
+  const [loading, setLoading] = useState(false);
   const [catedratico, setCatedratico] = useState("");
   const [curso, setCurso] = useState("");
   const [comentario, setComentario] = useState("");
@@ -139,11 +141,13 @@ const RatingForm: React.FC = () => {
     };
     
     try {
+      setLoading(true);
       const response = await fetch(`${BASE_URL}/registrar`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parametros)
       });
+      setLoading(false);
       
       if (!response.ok) {
         toast.error("Error al enviar la evaluacion");
@@ -237,13 +241,21 @@ const RatingForm: React.FC = () => {
           <button
             onClick={handleSubmit}
             disabled={!allAnswered}
-            className={`w-full py-3 px-6 rounded-lg font-semibold text-white transition-all ${
+            className={`w-full py-3 px-6 rounded-lg font-semibold text-white transition-all cursor-pointer ${
               allAnswered
                 ? 'bg-blue-500 hover:bg-blue-600 hover:shadow-lg'
                 : 'bg-gray-300 cursor-not-allowed'
             }`}
           >
-            {allAnswered ? 'Enviar Evaluación' : 'Completa todas las preguntas'}
+            {allAnswered ? (
+              loading ? (
+                <Loading /> 
+              ) : (
+                  'Enviar Evaluación'
+                )
+            ) : (
+                "Completa todas las preguntas"
+              )}
           </button>
         </div>
       </div>

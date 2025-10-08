@@ -6,6 +6,7 @@ import MoveButton from "@/components/button";
 import RatingForm from "@/components/preguntas";
 import { useActionStore } from "@/store/store.ui";
 import Resultados from "@/components/resultados";
+import RowDown from "@/components/viewdown";
 
 export default function Home() {
   const { isClick, setClick , clickResult, setClickResult } = useActionStore();
@@ -32,6 +33,11 @@ export default function Home() {
           <span className="absolute text-blue-800/25 leading-[20rem] text-[700px] font-normal top-0 left-[20%] -z-10">o</span>
           <Image src={logo} alt="logo" className="object-fill" width={600} height={600}/>
         </div>
+        {(isClick || clickResult) && (
+          <div className="col-span-2">
+            <RowDown />
+          </div>
+        )}
       </section>
       <section className="mb-10">
         {isClick && (

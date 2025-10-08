@@ -1,9 +1,8 @@
 "use client"
 
 import { useActionStore } from "@/store/store.ui";
-import { gsap } from "gsap";
 import { MoveDown } from "lucide-react";
-import { useEffect, useRef } from "react";
+import {  useRef } from "react";
 
 const MoveButton = () => {
 
@@ -11,17 +10,17 @@ const MoveButton = () => {
   const ref = useRef(null);
 
 
-  useEffect(() => {
-    gsap.fromTo(ref.current, 
-      { y: 0 }, 
-      { 
-        y: 7, 
-        duration: 1, 
-        repeat: -1, 
-        yoyo: true 
-      }
-    );
-  },[])
+  // useEffect(() => {
+  //   gsap.fromTo(ref.current, 
+  //     { y: 0 }, 
+  //     { 
+  //       y: 7, 
+  //       duration: 1, 
+  //       repeat: -1, 
+  //       yoyo: true 
+  //     }
+  //   );
+  // },[])
 
   const handleClick = () => {
     setClickResult(false);

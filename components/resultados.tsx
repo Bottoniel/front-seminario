@@ -9,9 +9,11 @@ import * as z from "zod";
 import { useState } from "react";
 import { Response } from "@/interfaces/catedratico-interface";
 import CardCatedratico from "./card-catedratico";
+import Loading from "./loading";
 
 const Resultados = () => {
   const [ calificaciones, SetCalificaciones ] = useState<Response>();
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const { register, handleSubmit, reset, formState: { errors }} = useForm({
       resolver: zodResolver(CatedraticoSchema) 
@@ -19,7 +21,9 @@ const Resultados = () => {
 
 const handleOnSubmit = async (value: z.infer<typeof CatedraticoSchema>) => {
     try {
+      setLoading(true);
       const res = await GetCatedraticoInfo(value.catedratico);
+      setLoading(false);
       SetCalificaciones(res);
       reset();
     } catch (error) {
@@ -42,26 +46,28 @@ const handleOnSubmit = async (value: z.infer<typeof CatedraticoSchema>) => {
               placeholder="Catedratico" className={classNames("bg-gray-700 text-white px-1 py-1 rounded-lg outline-none border-2 border-gray-500", {
                "border-red-800": errors.catedratico 
               })} />
-            <button className="bg-green-800 w-32 rounded-lg text-white hover:bg-green-700 cursor-pointer">Buscar</button>
+            <button className="bg-green-800 w-32 rounded-lg text-center text-white hover:bg-green-700 cursor-pointer">{loading ? <Loading /> : "Buscar"}</button>
           </div>
             {errors.catedratico && <span className="text-red-500 font-bold">{errors.catedratico.message}</span>}
         </form>
       </div>
 
-      {calificaciones && calificaciones.length > 0 ? (
-        calificaciones.map((item, idx) => (
-          <CardCatedratico 
-            nombre={item.profesor} 
-            curso={item.curso} 
-            promedio={item.promedioGeneral} 
-            p1={item.promP1} 
-            p2={item.promP2} 
-            p3={item.promP3} 
-            p4={item.promP4} 
-            p5={item.promP5} 
-            key={idx} />
-        ))
-      ): ( <p className="text-white pt-10">{error}</p>)} 
+      <div className="flex gap-4 flex-wrap">
+        {calificaciones && calificaciones.length > 0 ? (
+          calificaciones.map((item, idx) => (
+            <CardCatedratico 
+              nombre={item.profesor} 
+              curso={item.curso} 
+              promedio={item.promedioGeneral} 
+              p1={item.promP1} 
+              p2={item.promP2} 
+              p3={item.promP3} 
+              p4={item.promP4} 
+              p5={item.promP5} 
+              key={idx} />
+          ))
+        ): ( <p className="text-white pt-10">{error}</p>)} 
+      </div>
     </section>
   )
 }

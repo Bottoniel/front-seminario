@@ -27,31 +27,31 @@ const CardCatedratico = ({ nombre, curso, promedio, p1, p2, p3, p4, p5 }: Props)
               <div>
                 <p className="text-white">1. Manejo del Tema</p>
                 <Flex gap={"small"} vertical>
-                  <Progress percent={(p1/5) * 100} format={(percent) => <span className="text-white">{percent}%</span>} />
+                  <Progress percent={Math.round((p1/5) * 100)} format={(percent) => <span className="text-white">{percent}%</span>} />
                 </Flex>
               </div>
               <div>
                 <p className="text-white">2. Claridad en la explicacion</p>
                 <Flex gap={"small"} vertical>
-                  <Progress percent={(p2/5) * 100} format={(percent) => <span className="text-white">{percent}%</span>} />
+                  <Progress percent={Math.round((p2/5) * 100)} format={(percent) => <span className="text-white">{percent}%</span>} />
                 </Flex>
               </div>
               <div>
                 <p className="text-white">3. Uso adecuado de ejemplos</p>
                 <Flex gap={"small"} vertical>
-                  <Progress percent={(p3/5) * 100} format={(percent) => <span className="text-white">{percent}%</span>} />
+                  <Progress percent={Math.round((p3/5) * 100)} format={(percent) => <span className="text-white">{percent}%</span>} />
                 </Flex>
               </div>
               <div>
                 <p className="text-white">4. Cumplimiento del horario y puntualidad</p>
                 <Flex gap={"small"} vertical>
-                  <Progress percent={(p4/5) * 100} format={(percent) => <span className="text-white">{percent}%</span>} />
+                  <Progress percent={Math.round((p4/5) * 100)} format={(percent) => <span className="text-white">{percent}%</span>} />
                 </Flex>
               </div>
               <div>
                 <p className="text-white">5. Atencion a las dudas de los estudiantes</p>
                 <Flex gap={"small"} vertical>
-                  <Progress percent={(p5/5) * 100} format={(percent) => <span className="text-white">{percent}%</span>} />
+                  <Progress percent={Math.round((p5/5) * 100)} format={(percent) => <span className="text-white">{percent}%</span>} />
                 </Flex>
               </div>
             </div>
