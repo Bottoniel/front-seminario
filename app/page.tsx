@@ -26,7 +26,7 @@ export default function Home() {
           <p className="text-gray-300">Tómate 5 minutos para compartir tu opinión. Tu aporte es fundamental para mejorar la calidad de la enseñanza en nuestra institución.</p>
           <div className="flex gap-4 mt-10">
             <MoveButton />
-            <button onClick={hadleClickResultados} className="bg-green-800 text-white tracking-widest w-32 py-4 px-4 rounded-lg cursor-pointer hover:bg-green-700">Resultados</button>
+            <button onClick={hadleClickResultados} className="bg-green-800 text-white tracking-widest w-32 py-3 px-4 rounded-lg cursor-pointer hover:bg-green-700">Resultados</button>
           </div>
         </div>
         <div className="relative w-[100%]">

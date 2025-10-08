@@ -1,7 +1,6 @@
 "use client"
 
 import { useActionStore } from "@/store/store.ui";
-import { MoveDown } from "lucide-react";
 import {  useRef } from "react";
 
 const MoveButton = () => {
@@ -30,9 +29,9 @@ const MoveButton = () => {
 
   return (
     <div>
-      <button onClick={handleClick} ref={ref} className="flex flex-col items-center tracking-widest box text-white bg-blue-800 w-32 py-4 px-4 rounded-lg hover:bg-blue-700 cursor-pointer">
+      <button onClick={handleClick} ref={ref} className="flex flex-col items-center tracking-widest box text-white bg-blue-800 w-32 py-3 px-4 rounded-lg hover:bg-blue-700 cursor-pointer">
         Calificar
-        <MoveDown size={10}/>
+        {/* <MoveDown size={10}/> */}
       </button>
     </div>
   );
